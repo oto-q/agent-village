@@ -1,0 +1,65 @@
+/* 업무용 다크 테마 — 기존 화면(대화창·메뉴·팝업)의 색을 한꺼번에 덮어쓴다.
+   마을 그림(캔버스)은 건드리지 않는다. 이 파일을 index.html 에서 빼면 원래 모습으로 돌아간다. */
+:root{
+  --ink:#e4e7ee; --paper:#161a22; --paper2:#1c212b; --line:#2f3644;
+  --work:#3fb27f; --idle:#6b7385; --alert:#ef6b5f; --sky:#0f1218;
+  --acc:#5b8def; --bg:#0f1218; --card:#171c25; --card2:#1d2330; --mut:#8c95a8;
+}
+html,body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+button,input,select,textarea{font-family:inherit}
+
+/* 박스류: 두꺼운 테두리·그림자 제거, 어두운 바탕 */
+#panel,#outside,#org,#hud,#usage,#menu,.cbox,.pbox,.mbbox,.nbbox,#pickBar,#hudBtn,#orgBtn,#recBtn,#awakeBtn{
+  background:var(--paper)!important;color:var(--ink);border-color:var(--line)!important;box-shadow:none!important}
+#panel header,#panel .pside,#pGrip,#outside header,#org header,.mbbox header,.mbtabs button.on,.mbcompose,#order{background:var(--paper2)!important}
+#panel .pmain{background:var(--paper)!important}
+#panel .pside header,#panel .info,#panel h2{color:var(--ink)}
+#pGrip:hover,#menu button:hover,.orow:hover,.oc:hover,.mchip:hover,.bosslink:hover,.fchip:hover{background:#262d3b!important}
+.msg.agent,.msg.boss,.orow,.oc,.chip,.inq,.letter,.flist,.achar,.att,.nbsec,.pkall button,.mchip,.team,.runs,.visit,.iord,.bosslink,
+.fchip,.bgc,.clip,.engs label,.ptabs button,.orgf button,.frow select,.ocb button,.mini,.ofold,.cbtn button,.letter .la button,.letter .la select,
+.inq .ia button,.nbit,.nbit.new,.mbtabs button,.aico,#usage .ub,#usage .uwk,.hrow button,#purl{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important}
+.msg.boss{background:#1f3158!important;border-color:#2f4a86!important}
+.msg.think,.bubble.think{background:#241f3d!important;color:#cfc6ff!important;border-color:#6d5bd0!important}
+.visit,.runs{background:#16253a!important;border-color:#2b4a7a!important}
+.inq .iq,.iord,.letter .lb{background:#11151c!important;color:var(--ink)}
+.inq.late{box-shadow:0 0 0 1px var(--alert)!important}
+.cbtn button[data-c=yes],#order button,#oSend,#mbSend,.orow .oa button,.mini,.inq .ia button.go,.orgf button.on,.ptabs button.on,.mchip.on,
+#pickBar button,#usage .uset button,.mbtabs button.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;box-shadow:none!important}
+#order button:disabled{background:#2a303d!important;color:#6b7385!important;border-color:var(--line)!important}
+.cbtn button.danger{background:#c94a40!important;color:#fff!important}
+#oNow{background:#3a1d1b!important;color:#ffb3aa!important;border-color:#8a2f28!important;box-shadow:none!important}
+textarea,input[type=text],input:not([type]),input[type=search],input[type=number],select,#oText,#spTitle,#spText,#orgQ,#pkQ,#mbSubj,#mbBody,#artDesc,#bgDesc{
+  background:#0f1218!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+#menu button{color:var(--ink)} #menu button.danger{color:#ff8b80} #menu button.hi{background:#16301f}
+#menu .mhd,#menu .sep,.pk,.frow,.nbit,#panel .pside header{border-color:var(--line)!important}
+#confirm,#pickList,#csbox,#mailbox{background:rgba(5,7,10,.65)}
+#toast{background:#262d3b;color:var(--ink);border:1px solid var(--line)}
+#panel .pmain .close{background:var(--card)!important;color:var(--ink);box-shadow:none!important}
+.team{border-style:solid}
+#pAva{background:radial-gradient(circle at 50% 70%,#22304a 0 55%,transparent 56%)}
+.tk{color:#e0a95a} .msg a,.inq .lnk{color:#7aa7ff}
+.fchip{background:#1d2330!important;color:#cdd6ea!important}
+.inq .lneed{background:#3a2f12!important;color:#f3d27a!important;border-color:#7a5f1c!important}
+#usage .ub i{border-radius:6px}
+
+/* 말풍선·이름표(마을 화면)도 차분한 색으로 */
+.bubble{background:#1d2330;color:var(--ink);border-color:#3a4254;box-shadow:none}
+.bubble:after{border-top-color:#3a4254}
+.bubble.doing{background:#16301f;border-color:#2f7a52;box-shadow:none}.bubble.doing:after{border-top-color:#2f7a52}
+.bubble.alert{background:#3a1d1b;border-color:var(--alert);box-shadow:none}.bubble.alert:after{border-top-color:var(--alert)}
+.tag{background:#1d2330!important;border:1px solid #3a4254!important;color:var(--ink)!important;text-shadow:none!important;box-shadow:none!important}
+.tag.lead{border-color:var(--acc)!important}
+.tag.hov{background:var(--acc)!important;color:#fff!important}
+.tag b{background:var(--acc);color:#fff}
+
+/* 대화창 왼쪽 정보칸 */
+.pside .irow,.pside .team,.pside .papps,.pside .pfiles{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink);box-shadow:none!important}
+.pside .irow.warn{background:#2c1a19!important;border-color:#7a302a!important}
+.pside .irow .ik,.pside .th,.pside .fdrop{color:var(--mut)!important}
+.pside .pfiles{border-style:dashed!important}.pside .pfiles.drop{background:#18233a!important;border-color:var(--acc)!important}
+.pside .aico:hover,.pside .aico.on{background:#262d3b!important}
+.pside .tbtns .mini:hover{background:#4a79d8!important}
+.pside .pfiles .clip{background:var(--card2)!important}
