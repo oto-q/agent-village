@@ -2,7 +2,7 @@
 // 마을 코드는 건드리지 않고 읽기만 한다. 카드를 누르면 기존 대화창(openPanel)이 열린다.
 (function(){
   const $=id=>document.getElementById(id);
-  let mode='dash';try{mode=localStorage.getItem('viewMode')||'dash'}catch(e){}
+  let mode='village';try{mode=localStorage.getItem('viewMode')||'village'}catch(e){}
   let filter='all', q='';
 
   const root=document.createElement('div');root.id='dash';
